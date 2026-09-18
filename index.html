@@ -1,1169 +1,1577 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pawan Thapa Magar — Computer Science student focused on cybersecurity, ethical hacking, VAPT, penetration testing, bug hunting, and computer networks.">
-  <title>Pawan Thapa Magar — portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description"
+        content="Pawan Thapa Magar - Cybersecurity Student, VAPT Enthusiast and Security-Minded Developer">
 
-  <style>
-    :root {
-      --bg: #070b0a;
-      --surface: #0d1311;
-      --surface-2: #101916;
-      --line: #1d2b26;
-      --line-soft: #14211d;
-      --text: #e2eee9;
-      --muted: #91a59d;
-      --faint: #5d7069;
-      --green: #39d9a0;
-      --green-dim: #1f7a58;
-      --blue: #69c7ff;
-      --amber: #ffbd63;
-      --red: #ff657d;
-      --mono: "JetBrains Mono", monospace;
-      --sans: "Inter", sans-serif;
-      --radius: 12px;
-      --max: 1120px;
-    }
+    <title>Pawan Thapa Magar | Cybersecurity</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    html { scroll-behavior: smooth; }
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    body {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(57, 217, 160, .07), transparent 32rem),
-        var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-      opacity: .45;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(57,217,160,.018) 0,
-        rgba(57,217,160,.018) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-    }
-
-    ::selection { background: var(--green); color: #03100b; }
-
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      width: min(var(--max), calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .mono { font-family: var(--mono); }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 100;
-      background: rgba(7, 11, 10, .78);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px);
-    }
-
-    nav .wrap {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .logo {
-      font: 700 14px var(--mono);
-      white-space: nowrap;
-    }
-
-    .logo span { color: var(--green); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      font: 500 12px var(--mono);
-      color: var(--muted);
-    }
-
-    .nav-links a {
-      transition: color .2s ease;
-    }
-
-    .nav-links a::before {
-      content: "./";
-      color: var(--faint);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--green);
-    }
-
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--faint);
-      font: 500 11px var(--mono);
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      50% { opacity: .35; }
-    }
-
-    .menu-btn {
-      display: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 7px 9px;
-      font: 700 13px var(--mono);
-      cursor: pointer;
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      align-items: center;
-      padding: 130px 0 80px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr .65fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(13,19,17,.7);
-      color: var(--muted);
-      font: 500 11px var(--mono);
-      margin-bottom: 22px;
-    }
-
-    .eyebrow .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .hero h1 {
-      max-width: 850px;
-      font: 800 clamp(42px, 7vw, 82px)/1.02 var(--sans);
-      letter-spacing: -.055em;
-    }
-
-    .hero h1 .accent { color: var(--green); }
-
-    .hero-subtitle {
-      margin-top: 22px;
-      max-width: 720px;
-      color: var(--muted);
-      font-size: clamp(16px, 2vw, 19px);
-    }
-
-    .hero-subtitle strong { color: var(--text); }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font: 600 12px var(--mono);
-      transition: transform .2s ease, border-color .2s ease, color .2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--green-dim);
-      color: var(--green);
-    }
-
-    .btn.primary {
-      background: var(--green);
-      color: #04120c;
-      border-color: var(--green);
-    }
-
-    .btn.primary:hover {
-      color: #04120c;
-      filter: brightness(1.06);
-    }
-
-    .hero-meta {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      padding: 6px 9px;
-      border: 1px solid var(--line-soft);
-      border-radius: 6px;
-      color: var(--faint);
-      background: var(--surface);
-      font: 500 10.5px var(--mono);
-    }
-
-    .terminal {
-      border: 1px solid var(--line);
-      background: rgba(13,19,17,.82);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 30px 90px rgba(0,0,0,.35);
-    }
-
-    .term-bar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--line);
-      background: #0a100e;
-    }
-
-    .term-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .term-dot.r { background: #ff5f57; }
-    .term-dot.y { background: #febc2e; }
-    .term-dot.g { background: #28c840; }
-
-    .term-title {
-      margin-left: 7px;
-      color: var(--faint);
-      font: 500 10.5px var(--mono);
-    }
-
-    .term-body {
-      padding: 22px;
-      min-height: 330px;
-      font: 12px/1.9 var(--mono);
-    }
-
-    .prompt { color: var(--green); }
-    .path { color: var(--blue); }
-    .cmd { color: var(--text); }
-
-    .terminal pre {
-      margin-top: 17px;
-      color: var(--muted);
-      white-space: pre-wrap;
-    }
-
-    .terminal .key { color: var(--faint); }
-    .terminal .value { color: var(--text); }
-    .terminal .good { color: var(--green); }
-    .terminal .warn { color: var(--amber); }
-
-    .cursor {
-      display: inline-block;
-      width: 7px;
-      height: 14px;
-      background: var(--green);
-      vertical-align: -2px;
-      animation: blink .9s steps(1) infinite;
-    }
-
-    @keyframes blink { 50% { opacity: 0; } }
-
-    /* SECTIONS */
-    section { padding: 92px 0; }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 13px;
-      margin-bottom: 16px;
-    }
-
-    .index {
-      padding: 3px 7px;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      color: var(--green-dim);
-      font: 600 10px var(--mono);
-    }
-
-    .section-title {
-      font: 700 26px var(--mono);
-      letter-spacing: -.02em;
-    }
-
-    .section-path {
-      margin-left: auto;
-      color: var(--faint);
-      font: 500 11px var(--mono);
-    }
-
-    .rule {
-      border: 0;
-      border-top: 1px solid var(--line);
-      margin-bottom: 42px;
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 50px;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 17px;
-      max-width: 68ch;
-    }
-
-    .about-copy strong { color: var(--text); }
-    .about-copy .green { color: var(--green); }
-
-    .facts {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 7px 20px;
-    }
-
-    .fact {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 13px 0;
-      border-bottom: 1px dashed var(--line-soft);
-      font: 500 12px var(--mono);
-    }
-
-    .fact:last-child { border-bottom: 0; }
-    .fact .label { color: var(--faint); }
-    .fact .value { color: var(--text); text-align: right; }
-
-    /* SKILLS */
-    .skill-groups {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .skill-card {
-      padding: 22px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: var(--radius);
-      transition: transform .2s ease, border-color .2s ease;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--green-dim);
-    }
-
-    .skill-card h3 {
-      font: 700 13px var(--mono);
-      margin-bottom: 7px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .chip {
-      padding: 5px 8px;
-      border: 1px solid var(--line-soft);
-      border-radius: 6px;
-      color: var(--text);
-      background: #0a100e;
-      font: 500 10.5px var(--mono);
-    }
-
-    .chip.learning {
-      color: var(--amber);
-      border-color: rgba(255,189,99,.18);
-    }
-
-    /* PROJECTS */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .project {
-      position: relative;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background:
-        linear-gradient(145deg, rgba(57,217,160,.035), transparent 45%),
-        var(--surface);
-      transition: transform .2s ease, border-color .2s ease;
-    }
-
-    .project:hover {
-      transform: translateY(-4px);
-      border-color: var(--green-dim);
-    }
-
-    .project.featured {
-      grid-column: span 2;
-    }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 14px;
-    }
-
-    .project-number {
-      color: var(--green);
-      font: 700 11px var(--mono);
-    }
-
-    .project-status {
-      color: var(--amber);
-      font: 600 10px var(--mono);
-    }
-
-    .project h3 {
-      font: 700 19px var(--mono);
-      margin-bottom: 9px;
-    }
-
-    .project p {
-      color: var(--muted);
-      font-size: 13.5px;
-      max-width: 70ch;
-    }
-
-    .project ul {
-      margin: 14px 0 0 18px;
-      color: var(--muted);
-      font-size: 12.5px;
-    }
-
-    .project li { margin: 5px 0; }
-
-    .project-stack {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .project-stack span {
-      color: var(--faint);
-      font: 500 10.5px var(--mono);
-    }
-
-    /* SECURITY */
-    .security-layout {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 18px;
-    }
-
-    .security-intro,
-    .security-list {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
-    .security-intro { padding: 26px; }
-
-    .security-intro h3 {
-      font: 700 18px var(--mono);
-      margin-bottom: 10px;
-    }
-
-    .security-intro p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .security-list { overflow: hidden; }
-
-    .security-row {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 18px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--line-soft);
-      font-size: 12.5px;
-    }
-
-    .security-row:last-child { border-bottom: 0; }
-    .security-row strong { color: var(--text); font: 600 11px var(--mono); }
-    .security-row span { color: var(--muted); }
-
-    /* CURRENT FOCUS */
-    .focus {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 30px;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(57,217,160,.08), transparent 26rem),
-        var(--surface);
-    }
-
-    .focus-label {
-      color: var(--green);
-      font: 600 11px var(--mono);
-      margin-bottom: 10px;
-    }
-
-    .focus h3 {
-      font: 700 clamp(22px, 4vw, 34px) var(--mono);
-      margin-bottom: 10px;
-    }
-
-    .focus p {
-      color: var(--muted);
-      max-width: 72ch;
-    }
-
-    .focus-points {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .focus-point {
-      padding: 13px;
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      background: rgba(7,11,10,.45);
-      color: var(--text);
-      font: 500 11px var(--mono);
-    }
-
-    /* CONTACT */
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 35px;
-      align-items: end;
-      padding: 32px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
-    .contact h2 {
-      font: 700 clamp(23px, 4vw, 35px) var(--mono);
-      max-width: 650px;
-    }
-
-    .contact p {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .contact-links {
-      display: grid;
-      gap: 9px;
-      min-width: 280px;
-    }
-
-    .contact-link {
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      color: var(--muted);
-      background: #0a100e;
-      font: 500 11px var(--mono);
-      transition: color .2s ease, border-color .2s ease, transform .2s ease;
-    }
-
-    .contact-link:hover {
-      color: var(--green);
-      border-color: var(--green-dim);
-      transform: translateX(3px);
-    }
-
-    footer {
-      padding: 30px 0 55px;
-      text-align: center;
-      color: var(--faint);
-      font: 500 10.5px var(--mono);
-    }
-
-    footer .green { color: var(--green); }
-
-    /* REVEAL */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .about-grid,
-      .security-layout { grid-template-columns: 1fr; }
-
-      .terminal { max-width: 760px; }
-      .project-grid { grid-template-columns: 1fr; }
-      .project.featured { grid-column: auto; }
-      .focus-points { grid-template-columns: 1fr; }
-      .nav-status { display: none; }
-    }
-
-    @media (max-width: 720px) {
-      .wrap { width: min(var(--max), calc(100% - 28px)); }
-      section { padding: 70px 0; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 14px;
-        right: 14px;
-        padding: 14px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: rgba(7,11,10,.96);
-      }
-
-      .nav-links.open { display: flex; }
-      .menu-btn { display: block; }
-      .hero { padding-top: 110px; }
-      .hero h1 { font-size: clamp(40px, 14vw, 62px); }
-      .section-head { flex-wrap: wrap; }
-      .section-path { width: 100%; margin-left: 0; }
-      .contact { grid-template-columns: 1fr; padding: 23px; }
-      .contact-links { min-width: 0; }
-      .security-row { grid-template-columns: 1fr; gap: 5px; }
-    }
-  </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="#top">pawan<span>@portfolio</span></a>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#about">about</a>
-        <a href="#skills">skills</a>
-        <a href="#projects">projects</a>
-        <a href="#security">security</a>
-        <a href="#contact">contact</a>
-      </div>
+    <!-- Background -->
+    <div class="grid-background"></div>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
 
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="nav-status"><span class="status-dot"></span> open to opportunities</div>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-      </div>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+
+    <!-- ========================================= -->
+    <!-- INITIAL BOOT SCREEN -->
+    <!-- ========================================= -->
+
+    <div class="boot-screen" id="bootScreen">
+
+        <div class="boot-terminal">
+
+            <div class="boot-title">
+                PAWAN.DEV // SECURITY SYSTEM
+            </div>
+
+            <div class="boot-line">
+                <span>[SYSTEM]</span> Initializing portfolio...
+            </div>
+
+            <div class="boot-line">
+                <span>[NETWORK]</span> Establishing secure connection...
+            </div>
+
+            <div class="boot-line">
+                <span>[SECURITY]</span> Loading security modules...
+            </div>
+
+            <div class="boot-line">
+                <span>[USER]</span> Verifying identity...
+            </div>
+
+            <div class="boot-line success">
+                [OK] ACCESS GRANTED
+            </div>
+
+            <div class="boot-progress">
+                <div id="bootProgress"></div>
+            </div>
+
+            <div class="boot-percent" id="bootPercent">
+                0%
+            </div>
+
+        </div>
+
     </div>
-  </nav>
 
-  <main id="top">
-    <header class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow mono"><span class="dot"></span> CSE STUDENT · CYBERSECURITY · VAPT</div>
 
-          <h1>
-            I study how <span class="accent">systems work.</span><br>
-            Then I learn how to<br>
-            <span class="accent">break</span> them.
-          </h1>
+    <!-- ========================================= -->
+    <!-- NAVIGATION -->
+    <!-- ========================================= -->
 
-          <p class="hero-subtitle">
-            I'm a <strong>Computer Science &amp; Engineering student</strong> at
-            <strong>CMR University</strong>, building hands-on skills in
-            <strong>cybersecurity, networking, ethical hacking, penetration testing,
-            VAPT, and web security</strong>.
-          </p>
+    <header class="navbar">
 
-          <div class="hero-actions">
-            <a class="btn primary" href="#projects">view projects →</a>
-            <a class="btn" href="https://github.com/pawans1007" target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="btn" href="https://linkedin.com/in/pawan-mgr07" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
+        <a href="#home" class="logo">
+            <span>./</span>pawan.dev
+        </a>
 
-          <div class="hero-meta">
-            <span class="tag">#cybersecurity</span>
-            <span class="tag">#ethical-hacking</span>
-            <span class="tag">#vapt</span>
-            <span class="tag">#pentesting</span>
-            <span class="tag">#bug-hunting</span>
-            <span class="tag">#network-security</span>
-          </div>
-        </div>
+        <button class="menu-toggle" id="menuToggle">
 
-        <div class="terminal">
-          <div class="term-bar">
-            <span class="term-dot r"></span>
-            <span class="term-dot y"></span>
-            <span class="term-dot g"></span>
-            <span class="term-title">pawan@cmr-university: ~/portfolio</span>
-          </div>
+            <span></span>
+            <span></span>
+            <span></span>
 
-          <div class="term-body">
-            <div><span class="prompt">guest@shell</span>:<span class="path">~$</span> <span class="cmd" id="typedCmd"></span><span class="cursor" id="cursor"></span></div>
+        </button>
 
-            <pre id="terminalOutput" hidden><span class="key">name</span>     = <span class="value">Pawan Thapa Magar</span>
-<span class="key">degree</span>   = <span class="value">B.Tech CSE</span>
-<span class="key">university</span> = <span class="value">CMR University, Bengaluru</span>
-<span class="key">cgpa</span>     = <span class="value">9.28 / 10</span>
-<span class="key">focus</span>    = <span class="value">Cybersecurity + Ethical Hacking</span>
-<span class="key">security</span> = <span class="value">VAPT / Pentesting / Bug Hunting</span>
-<span class="key">network</span>  = <span class="value">Computer Networks + Security</span>
-<span class="key">status</span>   = <span class="good">learning + practicing</span></pre>
-          </div>
-        </div>
-      </div>
+        <nav id="navigation">
+
+            <a href="#about" data-section="about">
+                about
+            </a>
+
+            <a href="#skills" data-section="skills">
+                skills
+            </a>
+
+            <a href="#projects" data-section="projects">
+                projects
+            </a>
+
+            <a href="#security" data-section="security">
+                security
+            </a>
+
+            <a href="#contact" data-section="contact">
+                contact
+            </a>
+
+        </nav>
+
+        <a
+            href="https://github.com/pawans1007"
+            target="_blank"
+            class="github-button"
+        >
+            GitHub ↗
+        </a>
+
     </header>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="index">01</span>
-          <h2 class="section-title">whoami</h2>
-          <span class="section-path">/about</span>
-        </div>
-        <hr class="rule">
 
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p>
-              I'm <strong>Pawan Thapa Magar</strong>, a Computer Science student at
-              <strong>CMR University, Bengaluru</strong>, with my primary interest in
-              <span class="green">cybersecurity and offensive security</span>.
-            </p>
+    <!-- ========================================= -->
+    <!-- MAIN -->
+    <!-- ========================================= -->
 
-            <p>
-              I learn best by understanding how systems work and then testing them in
-              controlled environments. My current learning path is centered on
-              <strong>computer networks, penetration testing, ethical hacking,
-              VAPT, bug hunting, and cybersecurity fundamentals</strong>.
-            </p>
+    <main>
 
-            <p>
-              My cybersecurity learning is practical: I use <strong>Kali Linux, Nmap,
-              Burp Suite, Wireshark, Hack The Box, CTF challenges, and virtual labs</strong>
-              to understand enumeration, web security, networking, authentication,
-              and common vulnerabilities from an ethical attacker's perspective.
-            </p>
 
-            <p>
-              Alongside cybersecurity, I continue developing software skills through academic
-              and personal projects. My main career direction, however, is
-              <strong>cybersecurity, ethical hacking, penetration testing, VAPT,
-              and bug hunting</strong>.
-            </p>
-          </div>
+        <!-- ========================================= -->
+        <!-- HOME -->
+        <!-- ========================================= -->
 
-          <div class="facts reveal">
-            <div class="fact"><span class="label">degree</span><span class="value">B.Tech CSE</span></div>
-            <div class="fact"><span class="label">university</span><span class="value">CMR University</span></div>
-            <div class="fact"><span class="label">graduation</span><span class="value">2028</span></div>
-            <div class="fact"><span class="label">CGPA</span><span class="value">9.28 / 10</span></div>
-            <div class="fact"><span class="label">focus</span><span class="value">Full-Stack + Cybersecurity</span></div>
-            <div class="fact"><span class="label">location</span><span class="value">Bengaluru, India</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <section id="home" class="hero">
 
-    <section id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="index">02</span>
-          <h2 class="section-title">skills --inventory</h2>
-          <span class="section-path">/skills</span>
-        </div>
-        <hr class="rule">
+            <div class="hero-content">
 
-        <div class="skill-groups">
-          <article class="skill-card reveal">
-            <h3>01 · cybersecurity</h3>
-            <p>My primary domain of interest and the area I want to build my career in.</p>
-            <div class="chips">
-              <span class="chip">Cybersecurity</span>
-              <span class="chip">Ethical Hacking</span>
-              <span class="chip">VAPT</span>
-              <span class="chip">Penetration Testing</span>
-              <span class="chip">Bug Hunting</span>
-              <span class="chip">OWASP Top 10</span>
+                <div class="system-status">
+
+                    <span class="status-light"></span>
+
+                    SYSTEM ONLINE
+
+                </div>
+
+
+                <p class="hero-label">
+                    CYBERSECURITY PORTFOLIO / 2026
+                </p>
+
+
+                <h1>
+
+                    <span class="hello">
+                        Hi, I'm
+                    </span>
+
+                    <br>
+
+                    Pawan Thapa Magar
+
+                    <span class="terminal-cursor">
+                        _
+                    </span>
+
+                </h1>
+
+
+                <!-- CYBER SECURITY STUDENT TYPING -->
+
+                <div class="typing-role">
+
+                    <span id="roleText"></span>
+
+                    <span class="role-cursor">
+                        ▋
+                    </span>
+
+                </div>
+
+
+                <p class="hero-description">
+
+                    B.Tech Computer Science student focused on
+                    cybersecurity, VAPT, web security,
+                    networking, penetration testing and
+                    practical security engineering.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="primary-button">
+                        View Projects →
+                    </a>
+
+                    <a href="#contact" class="secondary-button">
+                        Connect ↗
+                    </a>
+
+                </div>
+
+
+                <div class="hero-tags">
+
+                    <span>VAPT</span>
+                    <span>WEB SECURITY</span>
+                    <span>NETWORKING</span>
+                    <span>PENTESTING</span>
+                    <span>LINUX</span>
+                    <span>PYTHON</span>
+
+                </div>
+
             </div>
-          </article>
 
-          <article class="skill-card reveal">
-            <h3>02 · penetration testing</h3>
-            <p>Learning the methodology used to discover, validate, and report security weaknesses.</p>
-            <div class="chips">
-              <span class="chip">Reconnaissance</span>
-              <span class="chip">Enumeration</span>
-              <span class="chip">Web Testing</span>
-              <span class="chip">Authentication Testing</span>
-              <span class="chip">Vulnerability Assessment</span>
+
+            <!-- ================================= -->
+            <!-- PROFILE TERMINAL -->
+            <!-- ================================= -->
+
+            <div class="profile-terminal">
+
+                <div class="terminal-header">
+
+                    <div class="terminal-buttons">
+
+                        <span class="red"></span>
+                        <span class="yellow"></span>
+                        <span class="green-dot"></span>
+
+                    </div>
+
+                    <span>
+                        profile.exe
+                    </span>
+
+                </div>
+
+
+                <div class="profile-content">
+
+
+                    <!-- PROFILE IMAGE -->
+
+                    <div class="profile-image-container">
+
+                        <!--
+                            Put your profile picture
+                            in the same folder and name it:
+
+                            profile.jpg
+                        -->
+
+                        <img
+                            src="profile.jpg"
+                            alt="Pawan Thapa Magar"
+                            class="profile-image"
+                            onerror="
+                            this.style.display='none';
+                            document.querySelector('.profile-placeholder').style.display='flex';
+                            "
+                        >
+
+                        <div class="profile-placeholder">
+                            PTM
+                        </div>
+
+                        <div class="image-scan"></div>
+
+                    </div>
+
+
+                    <div class="profile-status">
+
+                        <span class="status-light"></span>
+
+                        identity verified
+
+                    </div>
+
+
+                    <!-- TERMINAL INFORMATION -->
+
+                    <div class="profile-terminal-text">
+
+                        <div class="command">
+                            <span>$</span>
+                            whoami --full
+                        </div>
+
+
+                        <div class="profile-row">
+                            <span>name</span>
+                            <b>Pawan Thapa Magar</b>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>degree</span>
+                            <b>B.Tech CSE</b>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>university</span>
+                            <b>CMR University</b>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>cgpa</span>
+                            <b>9.28 / 10</b>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>focus</span>
+                            <b>Cybersecurity</b>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>specialty</span>
+                            <b>VAPT + Web Security</b>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>environment</span>
+                            <b>Kali Linux</b>
+                        </div>
+
+
+                        <div class="command last-command">
+
+                            <span>$</span>
+
+                            <span class="blinking">
+                                _
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
-          </article>
 
-          <article class="skill-card reveal">
-            <h3>03 · computer networks</h3>
-            <p>Currently strengthening the networking foundation needed for security work.</p>
-            <div class="chips">
-              <span class="chip">TCP/IP</span>
-              <span class="chip">OSI Model</span>
-              <span class="chip">IP Addressing</span>
-              <span class="chip">Ports & Protocols</span>
-              <span class="chip learning">Network Security · learning</span>
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- ABOUT -->
+        <!-- ========================================= -->
+
+        <section
+            id="about"
+            class="content-section hacker-section"
+        >
+
+            <!-- SECTION LOADING SCREEN -->
+
+            <div class="section-loader">
+
+                <div class="loader-command">
+
+                    <span>$</span>
+                    ./about.sh
+
+                </div>
+
+                <div class="loader-lines">
+
+                    <span>
+                        initializing_about_module...
+                    </span>
+
+                    <span>
+                        loading_profile_data...
+                    </span>
+
+                    <span>
+                        decrypting_information...
+                    </span>
+
+                    <span class="loader-success">
+                        [OK] ACCESS GRANTED
+                    </span>
+
+                </div>
+
+                <div class="loader-progress">
+
+                    <div></div>
+
+                </div>
+
             </div>
-          </article>
 
-          <article class="skill-card reveal">
-            <h3>04 · security toolkit</h3>
-            <p>Tools I use while practicing ethical hacking and security analysis.</p>
-            <div class="chips">
-              <span class="chip">Kali Linux</span>
-              <span class="chip">Nmap</span>
-              <span class="chip">Burp Suite</span>
-              <span class="chip">Wireshark</span>
-              <span class="chip">Metasploit</span>
-              <span class="chip">OWASP Top 10</span>
+
+            <!-- HEADING -->
+
+            <div class="section-heading">
+
+                <span class="section-number">
+                    01
+                </span>
+
+                <div>
+
+                    <p>
+                        ./about.sh
+                    </p>
+
+                    <h2
+                        class="typing-heading"
+                        data-text="About Me"
+                    ></h2>
+
+                </div>
+
             </div>
-          </article>
 
-          <article class="skill-card reveal">
-            <h3>05 · security practice</h3>
-            <p>Hands-on environments where I am developing practical security skills.</p>
-            <div class="chips">
-              <span class="chip">Hack The Box</span>
-              <span class="chip">CTF Challenges</span>
-              <span class="chip">VMware Labs</span>
-              <span class="chip">Kali Linux</span>
-              <span class="chip">Linux</span>
+
+            <div class="about-grid">
+
+
+                <!-- ABOUT TERMINAL -->
+
+                <div class="terminal-box">
+
+                    <div class="terminal-title">
+
+                        <span>
+                            about.txt
+                        </span>
+
+                        <span>
+                            ● ● ●
+                        </span>
+
+                    </div>
+
+
+                    <div class="typing-content">
+
+                        <p>
+                            &gt; initializing user profile...
+                        </p>
+
+                        <p class="green-text">
+                            [OK] identity loaded
+                        </p>
+
+                        <p class="green-text">
+                            [OK] security mindset detected
+                        </p>
+
+                        <br>
+
+                        <p>
+                            I am a B.Tech Computer Science student
+                            at CMR University with a strong interest
+                            in cybersecurity and practical security
+                            engineering.
+                        </p>
+
+                        <p>
+                            My learning path covers web application
+                            security, VAPT, networking, penetration
+                            testing, Linux environments and Python
+                            development.
+                        </p>
+
+                        <p>
+                            I enjoy understanding how systems work,
+                            finding weaknesses in controlled
+                            environments and turning what I learn
+                            into practical projects.
+                        </p>
+
+                        <p class="command-text">
+
+                            &gt; current_status:
+
+                            <span>
+                                learning + building + testing
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <strong>
+                            9.28
+                        </strong>
+
+                        <span>
+                            CGPA / 10
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong>
+                            2028
+                        </strong>
+
+                        <span>
+                            GRADUATION
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong>
+                            CSE
+                        </strong>
+
+                        <span>
+                            B.TECH
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong>
+                            ∞
+                        </strong>
+
+                        <span>
+                            CURIOSITY
+                        </span>
+
+                    </div>
+
+                </div>
+
             </div>
-          </article>
 
-          <article class="skill-card reveal">
-            <h3>06 · development foundation</h3>
-            <p>Supporting skills that help me understand and build the systems I secure.</p>
-            <div class="chips">
-              <span class="chip">Python</span>
-              <span class="chip">FastAPI</span>
-              <span class="chip">MySQL</span>
-              <span class="chip">MongoDB</span>
-              <span class="chip">Git & GitHub</span>
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- SKILLS -->
+        <!-- ========================================= -->
+
+        <section
+            id="skills"
+            class="content-section hacker-section"
+        >
+
+            <div class="section-loader">
+
+                <div class="loader-command">
+
+                    <span>$</span>
+                    ./skills.sh --scan
+
+                </div>
+
+                <div class="loader-lines">
+
+                    <span>
+                        scanning_security_skills...
+                    </span>
+
+                    <span>
+                        loading_toolkit...
+                    </span>
+
+                    <span>
+                        mapping_capabilities...
+                    </span>
+
+                    <span class="loader-success">
+                        [OK] SKILL DATABASE LOADED
+                    </span>
+
+                </div>
+
+                <div class="loader-progress">
+                    <div></div>
+                </div>
+
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="index">03</span>
-          <h2 class="section-title">projects --ls</h2>
-          <span class="section-path">/projects</span>
-        </div>
-        <hr class="rule">
 
-        <div class="project-grid">
-          <article class="project featured reveal">
-            <div class="project-top">
-              <span class="project-number">01 · current build</span>
-              <span class="project-status">IN PROGRESS</span>
+            <div class="section-heading">
+
+                <span class="section-number">
+                    02
+                </span>
+
+                <div>
+
+                    <p>
+                        ./skills --list
+                    </p>
+
+                    <h2
+                        class="typing-heading"
+                        data-text="Skills & Arsenal"
+                    ></h2>
+
+                </div>
+
             </div>
-            <h3>SnapShare — Smart Event Photo Sharing</h3>
-            <p>
-              A smart event photo-sharing platform designed to centralize event photos
-              and help attendees find relevant images using AI-powered face recognition.
-            </p>
-            <ul>
-              <li>Working on the Python AI service side of the application.</li>
-              <li>Exploring InsightFace and facial embeddings for face-based photo discovery.</li>
-              <li>Project architecture includes authentication, event access, photo upload,
-                  community albums, and AI-assisted search.</li>
-            </ul>
-            <div class="project-stack">
-              <span>Python</span><span>InsightFace</span><span>FastAPI</span><span>MongoDB</span><span>React</span>
+
+
+            <div class="skills-grid">
+
+
+                <article class="skill-card">
+
+                    <span class="skill-number">
+                        01
+                    </span>
+
+                    <div class="skill-icon">
+                        ⌬
+                    </div>
+
+                    <h3>
+                        Core Security
+                    </h3>
+
+                    <p>
+                        Cybersecurity fundamentals,
+                        VAPT, ethical hacking and
+                        security assessment.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>VAPT</span>
+                        <span>ETHICAL HACKING</span>
+                        <span>RISK</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="skill-card">
+
+                    <span class="skill-number">
+                        02
+                    </span>
+
+                    <div class="skill-icon">
+                        &lt;/&gt;
+                    </div>
+
+                    <h3>
+                        Web Security
+                    </h3>
+
+                    <p>
+                        Understanding web attack surfaces,
+                        authentication, APIs and
+                        common vulnerabilities.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>BURP</span>
+                        <span>OWASP</span>
+                        <span>API</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="skill-card">
+
+                    <span class="skill-number">
+                        03
+                    </span>
+
+                    <div class="skill-icon">
+                        ◈
+                    </div>
+
+                    <h3>
+                        Networking
+                    </h3>
+
+                    <p>
+                        TCP/IP concepts, network analysis,
+                        traffic inspection and security
+                        fundamentals.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>TCP/IP</span>
+                        <span>WIRESHARK</span>
+                        <span>NMAP</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="skill-card">
+
+                    <span class="skill-number">
+                        04
+                    </span>
+
+                    <div class="skill-icon">
+                        ⌁
+                    </div>
+
+                    <h3>
+                        Security Tools
+                    </h3>
+
+                    <p>
+                        Hands-on learning with tools used
+                        for reconnaissance, testing
+                        and analysis.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>NMAP</span>
+                        <span>BURP SUITE</span>
+                        <span>METASPLOIT</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="skill-card">
+
+                    <span class="skill-number">
+                        05
+                    </span>
+
+                    <div class="skill-icon">
+                        $_
+                    </div>
+
+                    <h3>
+                        Linux & Labs
+                    </h3>
+
+                    <p>
+                        Kali Linux, VMware labs,
+                        Hack The Box and controlled
+                        CTF environments.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>KALI</span>
+                        <span>HTB</span>
+                        <span>CTF</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="skill-card">
+
+                    <span class="skill-number">
+                        06
+                    </span>
+
+                    <div class="skill-icon">
+                        { }
+                    </div>
+
+                    <h3>
+                        Development
+                    </h3>
+
+                    <p>
+                        Python and modern web development
+                        for turning ideas into
+                        working systems.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>PYTHON</span>
+                        <span>FASTAPI</span>
+                        <span>REACT</span>
+
+                    </div>
+
+                </article>
+
             </div>
-          </article>
 
-          <article class="project reveal">
-            <div class="project-top">
-              <span class="project-number">02 · academic</span>
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- PROJECTS -->
+        <!-- ========================================= -->
+
+        <section
+            id="projects"
+            class="content-section hacker-section"
+        >
+
+            <div class="section-loader">
+
+                <div class="loader-command">
+
+                    <span>$</span>
+                    ./projects.sh --load
+
+                </div>
+
+                <div class="loader-lines">
+
+                    <span>
+                        searching_project_database...
+                    </span>
+
+                    <span>
+                        loading_repositories...
+                    </span>
+
+                    <span>
+                        analyzing_technology_stack...
+                    </span>
+
+                    <span class="loader-success">
+                        [OK] PROJECTS LOADED
+                    </span>
+
+                </div>
+
+                <div class="loader-progress">
+                    <div></div>
+                </div>
+
             </div>
-            <h3>Student Portal</h3>
-            <p>
-              Role-based student management and attendance system with authentication,
-              REST APIs, and database integration.
-            </p>
-            <ul>
-              <li>JWT authentication and role-based access.</li>
-              <li>Attendance management and student CRUD workflows.</li>
-              <li>FastAPI backend with MySQL integration.</li>
-            </ul>
-            <div class="project-stack">
-              <span>Python</span><span>FastAPI</span><span>React</span><span>MySQL</span><span>JWT</span>
+
+
+            <div class="section-heading">
+
+                <span class="section-number">
+                    03
+                </span>
+
+                <div>
+
+                    <p>
+                        ./projects --featured
+                    </p>
+
+                    <h2
+                        class="typing-heading"
+                        data-text="Projects"
+                    ></h2>
+
+                </div>
+
             </div>
-          </article>
 
-          <article class="project reveal">
-            <div class="project-top">
-              <span class="project-number">03 · academic</span>
+
+            <!-- FEATURED PROJECT -->
+
+            <div class="featured-project">
+
+                <div class="project-main">
+
+                    <div class="project-top">
+
+                        <span>
+                            FEATURED PROJECT
+                        </span>
+
+                        <span>
+                            2026
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        SnapShare
+                    </h3>
+
+                    <p class="project-subtitle">
+                        Smart Event Photo Sharing Platform
+                    </p>
+
+
+                    <p class="project-description">
+
+                        A smart event photo-sharing system designed
+                        to help users discover and access relevant
+                        event photos using AI-assisted face
+                        recognition.
+
+                    </p>
+
+
+                    <div class="project-stack">
+
+                        <span>PYTHON</span>
+                        <span>INSIGHTFACE</span>
+                        <span>FASTAPI</span>
+                        <span>MONGODB</span>
+                        <span>REACT</span>
+
+                    </div>
+
+
+                    <a
+                        href="https://github.com/RohanThapa18/SnapShare"
+                        target="_blank"
+                        class="project-link"
+                    >
+                        VIEW REPOSITORY ↗
+                    </a>
+
+                </div>
+
+
+                <div class="project-code">
+
+<pre>
+CLIENT
+  │
+  ▼
+REACT APP
+  │
+  ▼
+FASTAPI
+  │
+  ├──── AUTH
+  │
+  ├──── AI / FACE
+  │
+  ▼
+MONGODB
+</pre>
+
+                </div>
+
             </div>
-            <h3>Online Quiz System</h3>
-            <p>
-              Database-driven quiz application for students, exams, questions, and
-              automatically generated results.
-            </p>
-            <ul>
-              <li>Secure student login.</li>
-              <li>MySQL schema for exams, questions, students, and results.</li>
-              <li>Automated evaluation and result generation.</li>
-            </ul>
-            <div class="project-stack">
-              <span>Python</span><span>MySQL</span><span>SQL</span>
+
+
+            <!-- OTHER PROJECTS -->
+
+            <div class="projects-grid">
+
+
+                <article class="project-card">
+
+                    <div class="project-card-head">
+
+                        <span>
+                            02
+                        </span>
+
+                        <span>
+                            SECURITY + WEB
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        Student Portal
+                    </h3>
+
+
+                    <p>
+
+                        Role-based student management
+                        platform with JWT authentication,
+                        attendance and protected API
+                        workflows.
+
+                    </p>
+
+
+                    <div class="mini-stack">
+
+                        <span>FASTAPI</span>
+                        <span>MYSQL</span>
+                        <span>REACT</span>
+                        <span>JWT</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="project-card">
+
+                    <div class="project-card-head">
+
+                        <span>
+                            03
+                        </span>
+
+                        <span>
+                            PYTHON + DATABASE
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        Online Quiz System
+                    </h3>
+
+
+                    <p>
+
+                        Exam and assessment platform
+                        supporting questions, students,
+                        results and automated evaluation.
+
+                    </p>
+
+
+                    <div class="mini-stack">
+
+                        <span>PYTHON</span>
+                        <span>MYSQL</span>
+                        <span>AUTOMATION</span>
+
+                    </div>
+
+                </article>
+
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="security">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="index">04</span>
-          <h2 class="section-title">security --profile</h2>
-          <span class="section-path">/cybersecurity</span>
-        </div>
-        <hr class="rule">
+        </section>
 
-        <div class="security-layout">
-          <div class="security-intro reveal">
-            <h3>learn → lab → break → understand</h3>
-            <p>
-              I'm building my security foundation through self-study, practical labs,
-              CTF challenges, Hack The Box, and hands-on experimentation in isolated
-              virtual environments.
-            </p>
-          </div>
 
-          <div class="security-list reveal">
-            <div class="security-row">
-              <strong>web security</strong>
-              <span>OWASP Top 10 fundamentals, Burp Suite, request/response analysis,
-                authentication and common web attack concepts.</span>
+
+        <!-- ========================================= -->
+        <!-- SECURITY -->
+        <!-- ========================================= -->
+
+        <section
+            id="security"
+            class="content-section hacker-section"
+        >
+
+            <div class="section-loader">
+
+                <div class="loader-command">
+
+                    <span>$</span>
+                    ./security.sh --initialize
+
+                </div>
+
+                <div class="loader-lines">
+
+                    <span>
+                        loading_security_protocols...
+                    </span>
+
+                    <span>
+                        checking_security_mindset...
+                    </span>
+
+                    <span>
+                        initializing_defense_modules...
+                    </span>
+
+                    <span class="loader-success">
+                        [OK] SECURITY PROFILE READY
+                    </span>
+
+                </div>
+
+                <div class="loader-progress">
+                    <div></div>
+                </div>
+
             </div>
-            <div class="security-row">
-              <strong>networking</strong>
-              <span>Computer networking fundamentals, Nmap scanning, Wireshark analysis,
-                Linux networking, and lab-based troubleshooting.</span>
+
+
+            <div class="section-heading">
+
+                <span class="section-number">
+                    04
+                </span>
+
+                <div>
+
+                    <p>
+                        ./security --mindset
+                    </p>
+
+                    <h2
+                        class="typing-heading"
+                        data-text="Security Profile"
+                    ></h2>
+
+                </div>
+
             </div>
-            <div class="security-row">
-              <strong>ethical hacking</strong>
-              <span>Kali Linux, Metasploit, CTF challenges, Hack The Box practice,
-                enumeration, and vulnerability assessment fundamentals.</span>
+
+
+            <div class="security-layout">
+
+
+                <!-- TERMINAL -->
+
+                <div class="security-terminal">
+
+                    <div class="terminal-title">
+
+                        <span>
+                            security.log
+                        </span>
+
+                        <span class="live">
+                            ● LIVE
+                        </span>
+
+                    </div>
+
+
+                    <div class="security-log">
+
+                        <p>
+                            <span class="time">
+                                [00:01]
+                            </span>
+
+                            starting security mindset...
+                        </p>
+
+
+                        <p>
+                            <span class="ok">
+                                [PASS]
+                            </span>
+
+                            understand before attacking
+                        </p>
+
+
+                        <p>
+                            <span class="ok">
+                                [PASS]
+                            </span>
+
+                            test only authorized systems
+                        </p>
+
+
+                        <p>
+                            <span class="ok">
+                                [PASS]
+                            </span>
+
+                            document findings clearly
+                        </p>
+
+
+                        <p>
+                            <span class="ok">
+                                [PASS]
+                            </span>
+
+                            think from attacker +
+                            defender perspectives
+                        </p>
+
+
+                        <p>
+                            <span class="ok">
+                                [PASS]
+                            </span>
+
+                            learn from every failed test
+                        </p>
+
+
+                        <p>
+                            <span class="time">
+                                [DONE]
+                            </span>
+
+                            security workflow initialized_
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SECURITY POINTS -->
+
+                <div class="security-points">
+
+
+                    <div class="security-point">
+
+                        <span>
+                            01
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Reconnaissance
+                            </h3>
+
+                            <p>
+                                Understand the target,
+                                attack surface, technologies
+                                and trust boundaries.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="security-point">
+
+                        <span>
+                            02
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Web Security
+                            </h3>
+
+                            <p>
+                                Explore authentication,
+                                authorization, input handling,
+                                APIs and application behavior.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="security-point">
+
+                        <span>
+                            03
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Network Security
+                            </h3>
+
+                            <p>
+                                Study protocols, traffic,
+                                exposed services and
+                                network-level attack surfaces.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="security-point">
+
+                        <span>
+                            04
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Continuous Learning
+                            </h3>
+
+                            <p>
+                                Use labs, CTFs and projects
+                                to turn theory into practical
+                                skills.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
-            <div class="security-row">
-              <strong>lab environment</strong>
-              <span>VMware-based practice with Kali Linux and intentionally vulnerable
-                systems for controlled learning.</span>
+
+
+            <!-- JOURNEY -->
+
+            <div class="security-journey">
+
+                <div>
+                    <span>01</span>
+                    <strong>UNDERSTAND</strong>
+                </div>
+
+                <i>→</i>
+
+                <div>
+                    <span>02</span>
+                    <strong>BUILD</strong>
+                </div>
+
+                <i>→</i>
+
+                <div>
+                    <span>03</span>
+                    <strong>TEST</strong>
+                </div>
+
+                <i>→</i>
+
+                <div>
+                    <span>04</span>
+                    <strong>IMPROVE</strong>
+                </div>
+
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="focus">
-      <div class="wrap">
-        <div class="focus reveal">
-          <div class="focus-label">CURRENT_FOCUS.txt</div>
-          <h3>Cybersecurity → networks → penetration testing</h3>
-          <p>
-            My current priority is building a strong cybersecurity foundation from the
-            bottom up. I'm studying <strong>computer networking fundamentals</strong>,
-            then connecting that knowledge to <strong>penetration testing, ethical hacking,
-            VAPT, web security, and bug hunting</strong>. I want to understand not only
-            which tool to run, but why it works, what the result means, and how a real
-            vulnerability should be validated and reported.
-          </p>
+        </section>
 
-          <div class="focus-points">
-            <div class="focus-point">01 · Computer Networks</div>
-            <div class="focus-point">02 · Pentesting / VAPT</div>
-            <div class="focus-point">03 · Bug Hunting / Web Security</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="index">05</span>
-          <h2 class="section-title">connect --init</h2>
-          <span class="section-path">/contact</span>
-        </div>
-        <hr class="rule">
 
-        <div class="contact reveal">
-          <div>
-            <h2>Let's build something useful — or investigate why it broke.</h2>
-            <p>Open to learning opportunities, internships, collaborative projects, and technical conversations.</p>
-          </div>
+        <!-- ========================================= -->
+        <!-- CONTACT -->
+        <!-- ========================================= -->
 
-          <div class="contact-links">
-            <a class="contact-link" href="mailto:pawan.thapa@cmr.edu.in">✉ mail · pawan.thapa@cmr.edu.in</a>
-            <a class="contact-link" href="tel:+9779849119504">☎ call · +977 9849119504</a>
-            <a class="contact-link" href="https://github.com/pawans1007" target="_blank" rel="noopener">⌘ github · pawans1007 ↗</a>
-            <a class="contact-link" href="https://linkedin.com/in/pawan-mgr07" target="_blank" rel="noopener">in linkedin · pawan-mgr07 ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+        <section
+            id="contact"
+            class="content-section contact-section hacker-section"
+        >
 
-  <footer>
-    <span class="green">$</span> echo "designed & built by Pawan Thapa Magar" · CMR University · 2026
-  </footer>
+            <div class="section-loader">
 
-  <script>
-    // Terminal typing effect
-    const command = "whoami --full";
-    const typed = document.getElementById("typedCmd");
-    const cursor = document.getElementById("cursor");
-    const output = document.getElementById("terminalOutput");
+                <div class="loader-command">
 
-    let index = 0;
+                    <span>$</span>
+                    ./contact.sh --connect
 
-    function typeCommand() {
-      if (index < command.length) {
-        typed.textContent += command[index++];
-        setTimeout(typeCommand, 55);
-      } else {
-        cursor.style.display = "none";
-        setTimeout(() => output.hidden = false, 220);
-      }
-    }
+                </div>
 
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(typeCommand, 450);
-    });
+                <div class="loader-lines">
 
-    // Mobile navigation
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+                    <span>
+                        opening_secure_channel...
+                    </span>
 
-    menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-    });
+                    <span>
+                        checking_connection_status...
+                    </span>
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => navLinks.classList.remove("open"));
-    });
+                    <span>
+                        preparing_communication_interface...
+                    </span>
 
-    // Reveal sections on scroll
-    const revealItems = document.querySelectorAll(".reveal");
+                    <span class="loader-success">
+                        [OK] CHANNEL OPEN
+                    </span>
 
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+                </div>
 
-    revealItems.forEach(item => observer.observe(item));
+                <div class="loader-progress">
+                    <div></div>
+                </div>
 
-    // Highlight current navigation section
-    const sections = document.querySelectorAll("main section[id]");
-    const navItems = document.querySelectorAll(".nav-links a");
+            </div>
 
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navItems.forEach(link => link.classList.remove("active"));
-          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-          if (active) active.classList.add("active");
-        }
-      });
-    }, { rootMargin: "-35% 0px -55% 0px" });
 
-    sections.forEach(section => sectionObserver.observe(section));
-  </script>
+            <div class="section-heading">
+
+                <span class="section-number">
+                    05
+                </span>
+
+                <div>
+
+                    <p>
+                        ./contact --connect
+                    </p>
+
+                    <h2
+                        class="typing-heading"
+                        data-text="Open Connection"
+                    ></h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-terminal">
+
+                <div class="terminal-title">
+
+                    <span>
+                        connection.sh
+                    </span>
+
+                    <span class="live">
+                        READY
+                    </span>
+
+                </div>
+
+
+                <div class="contact-body">
+
+
+                    <p class="contact-command">
+
+                        <span>$</span>
+
+                        ./connect-with-pawan
+
+                    </p>
+
+
+                    <p class="contact-description">
+
+                        If you're interested in cybersecurity,
+                        technology, collaboration or simply
+                        want to connect, send a message.
+
+                    </p>
+
+
+                    <div class="contact-links">
+
+
+                        <a href="mailto:pawan.thapa@cmr.edu.in">
+
+                            <span>
+                                EMAIL
+                            </span>
+
+                            pawan.thapa@cmr.edu.in
+
+                            ↗
+
+                        </a>
+
+
+
+                        <a
+                            href="https://github.com/pawans1007"
+                            target="_blank"
+                        >
+
+                            <span>
+                                GITHUB
+                            </span>
+
+                            github.com/pawans1007
+
+                            ↗
+
+                        </a>
+
+
+
+                        <a
+                            href="https://linkedin.com/in/pawan-mgr07"
+                            target="_blank"
+                        >
+
+                            <span>
+                                LINKEDIN
+                            </span>
+
+                            linkedin.com/in/pawan-mgr07
+
+                            ↗
+
+                        </a>
+
+
+                    </div>
+
+
+                    <p class="contact-command bottom">
+
+                        <span>$</span>
+
+                        connection_status:
+
+                        <b>
+                            OPEN
+                        </b>
+
+                        <span class="blinking">
+                            _
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer>
+
+        <span>
+            © 2026 Pawan Thapa Magar
+        </span>
+
+        <span>
+            built with curiosity · secured with knowledge
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
